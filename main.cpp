@@ -1,7 +1,10 @@
 #include "FarmService.h"
 #include "FileStorage.h"
-#include <memory>
+#include <boost/di.hpp>
 #include <iostream>
+#include <memory>
+
+namespace di = boost::di;
 
 void printMenu() {
     std::cout << "\n=== FARM MANAGEMENT ===\n";
@@ -14,10 +17,13 @@ void printMenu() {
 }
 
 int main() {
-    std::shared_ptr<IStorage> storage =
-        std::make_shared<FileStorage>("farm.txt");
+    // 🔥 DI контейнер
+    auto injector = di::make_injector(
+        di::bind<IStorage>.to<FileStorage>()
+    );
 
-    FarmService farm(storage);
+    // Boost.DI сам створить FileStorage і прокине в FarmService
+    auto farm = injector.create<FarmService>();
 
     int choice;
 
