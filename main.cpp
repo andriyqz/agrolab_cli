@@ -17,12 +17,11 @@ void printMenu() {
 }
 
 int main() {
-    // 🔥 DI контейнер
     auto injector = di::make_injector(
-        di::bind<IStorage>.to<FileStorage>()
+        di::bind<IStorage>.to<FileStorage>(),
+        di::bind<std::string>.to("farm.txt")
     );
 
-    // Boost.DI сам створить FileStorage і прокине в FarmService
     auto farm = injector.create<FarmService>();
 
     int choice;
